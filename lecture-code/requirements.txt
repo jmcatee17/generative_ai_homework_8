@@ -1,0 +1,10 @@
+# Part 2, mask_demo.py
+torch
+transformers
+tokenizers
+# Part 2, gbnf_demo.py (builds llama.cpp from source; needs cmake and a C++ compiler)
+llama-cpp-python
+# Part 3, repair_loop.py live mode (--mock needs nothing)
+openai
+# Part 3, hello_z3.py and smt_steps.py
+z3-solver

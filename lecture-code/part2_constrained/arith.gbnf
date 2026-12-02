@@ -1,0 +1,11 @@
+# Run:  python gbnf_demo.py --gguf /path/to/model.gguf
+#  or:  llama-cli -m /path/to/model.gguf --grammar-file arith.gbnf -n 48 -p "Write an arithmetic expression equal to 24: "
+# Arithmetic expressions with + - * / and parentheses.
+# Nested parentheses need a stack, so this is beyond any regular expression:
+# the sampler tracks a pushdown automaton, not a finite one.
+root   ::= expr
+expr   ::= term (ws ("+" | "-") ws term)*
+term   ::= factor (ws ("*" | "/") ws factor)*
+factor ::= number | "(" ws expr ws ")"
+number ::= [0-9]+ ("." [0-9]+)?
+ws     ::= " "?

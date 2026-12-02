@@ -1,0 +1,5 @@
+# Run:  python run_grammar.py --grammar hello.gbnf --gguf /path/to/model.gguf --prompt "Is 7 prime? Answer: "
+#  or:  llama-cli -m /path/to/model.gguf --grammar-file hello.gbnf -n 8 -p "Is 7 prime? Answer: "
+# Expected: every output is exactly yes or no.
+# Hello world for a grammar: the model may answer "yes" or "no". Nothing else.
+root ::= "yes" | "no"

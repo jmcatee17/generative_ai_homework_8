@@ -1,0 +1,7 @@
+# Run:  python run_grammar.py --grammar greeting.gbnf --gguf /path/to/model.gguf --prompt "Greet someone: "
+# Expected: every output looks like  Hello, Name!  or  Hi, Name!
+# One step up: rules can refer to other rules.
+# Allowed: "Hello, Ada!"  "Hi, Grace!"     Not allowed: "hello ada"
+root     ::= greeting ", " name "!"
+greeting ::= "Hello" | "Hi"
+name     ::= [A-Z] [a-z]+
